@@ -1,0 +1,135 @@
+{
+  "unified_system": {
+    "version": "1.0.0",
+    "architecture": "csharp_krnl",
+    "registry_algorithm_rhythm": true
+  },
+  "krnl_core": {
+    "performance_tier": "high",
+    "max_registry_size": 1000,
+    "max_algorithms": 500,
+    "execution_timeout": 30.0
+  },
+  "rhythm_controller": {
+    "sensing_frequency": 100.0,
+    "actuation_frequency": 50.0,
+    "control_frequency": 25.0,
+    "ai_processing_frequency": 10.0,
+    "monitoring_frequency": 1.0
+  },
+  "components": {
+    "sensing": {
+      "electrode_field": {
+        "enabled": true,
+        "electrode_count": 64,
+        "sampling_rate": 1000
+      },
+      "lidar_mapping": {
+        "enabled": true,
+        "max_points": 10000,
+        "update_rate": 30
+      },
+      "perception_controller": {
+        "enabled": true,
+        "object_detection": true,
+        "classification": true
+      }
+    },
+    "actuation": {
+      "voltage_routing": {
+        "enabled": true,
+        "max_voltage": 24.0,
+        "max_current": 5.0
+      },
+      "motor_control": {
+        "enabled": true,
+        "motor_count": 12,
+        "control_rate": 50
+      },
+      "advanced_actuation": {
+        "enabled": true,
+        "pseudo_muscle": true,
+        "liquid_mesh": true
+      }
+    },
+    "robotics": {
+      "kinematics": {
+        "enabled": true,
+        "dof": 12,
+        "solver_type": "analytical"
+      },
+      "ros_integration": {
+        "enabled": true,
+        "node_name": "unified_robotics",
+        "topics": ["/joint_states", "/robot_pose", "/sensor_data"]
+      }
+    },
+    "ai_controller": {
+      "gemini_controller": {
+        "enabled": true,
+        "model": "gemini-pro",
+        "api_key": "",
+        "max_tokens": 1000
+      },
+      "mcp_bridge": {
+        "enabled": true,
+        "server_port": 8080,
+        "max_connections": 10
+      }
+    },
+    "visualization": {
+      "web_interface": {
+        "enabled": true,
+        "host": "localhost",
+        "port": 8080,
+        "real_time_updates": true
+      }
+    }
+  },
+  "algorithms": {
+    "forward_kinematics": {
+      "priority": 1,
+      "timeout": 0.01
+    },
+    "inverse_kinematics": {
+      "priority": 2,
+      "timeout": 0.05
+    },
+    "path_planning": {
+      "priority": 3,
+      "timeout": 0.1
+    },
+    "sensor_processing": {
+      "priority": 1,
+      "timeout": 0.005
+    },
+    "actuation_control": {
+      "priority": 2,
+      "timeout": 0.02
+    },
+    "ai_decision": {
+      "priority": 3,
+      "timeout": 0.5
+    }
+  },
+  "performance": {
+    "cpu_limit": 80.0,
+    "memory_limit": 2048.0,
+    "thread_pool_size": 4,
+    "queue_size": 1000
+  },
+  "safety": {
+    "emergency_stop": true,
+    "thermal_monitoring": true,
+    "constraint_enforcement": true,
+    "max_joint_velocity": 180.0,
+    "max_joint_torque": 100.0
+  },
+  "logging": {
+    "level": "INFO",
+    "file_output": true,
+    "console_output": true,
+    "max_file_size": "10MB",
+    "backup_count": 5
+  }
+}
