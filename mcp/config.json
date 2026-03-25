@@ -1,0 +1,128 @@
+{
+  "gemini_api": {
+    "model_name": "gemini-1.5-pro",
+    "api_key": "your-gemini-api-key-here",
+    "temperature": 0.7,
+    "max_output_tokens": 2048,
+    "top_p": 0.9,
+    "top_k": 40,
+    "control_mode": "assisted",
+    "decision_confidence_threshold": 0.7,
+    "learning_rate": 0.01,
+    "adaptation_rate": 0.05
+  },
+  "mcp_server": {
+    "server_name": "gemini-robotic-bridge",
+    "server_version": "1.0.0",
+    "max_actions_per_second": 10,
+    "action_cooldown": 0.1,
+    "emergency_stop_reset_time": 5.0
+  },
+  "safety_limits": {
+    "joint_angles": {
+      "min": -180.0,
+      "max": 180.0
+    },
+    "forces": {
+      "max": 1000.0
+    },
+    "velocities": {
+      "max": 360.0
+    },
+    "temperature": {
+      "max": 60.0
+    }
+  },
+  "control_modes": {
+    "autonomous": {
+      "description": "Model makes decisions independently",
+      "update_rate": 10.0,
+      "safety_margin": 0.1
+    },
+    "assisted": {
+      "description": "Model assists human operator",
+      "update_rate": 5.0,
+      "safety_margin": 0.15
+    },
+    "monitoring": {
+      "description": "Model monitors and provides suggestions",
+      "update_rate": 1.0,
+      "safety_margin": 0.2
+    },
+    "learning": {
+      "description": "Model focuses on learning and adaptation",
+      "update_rate": 2.0,
+      "safety_margin": 0.1
+    }
+  },
+  "sensory_processing": {
+    "visual": {
+      "resolution": "1920x1080",
+      "fps": 30,
+      "accuracy": 0.95,
+      "processing_modes": ["real_time", "batch", "adaptive"]
+    },
+    "lidar": {
+      "range": 10.0,
+      "accuracy": 0.98,
+      "points_per_second": 10000,
+      "weight_mapping": true
+    },
+    "tactile": {
+      "pressure_range": "0-10N",
+      "accuracy": 0.90,
+      "sensitivity_levels": 5
+    },
+    "proprioceptive": {
+      "angle_accuracy": 0.1,
+      "force_accuracy": 0.05,
+      "update_rate": 100.0
+    },
+    "electrode": {
+      "voltage_range": "0-5V",
+      "current_range": "0-20mA",
+      "sensitivity": 0.8
+    }
+  },
+  "movement_capabilities": {
+    "arms": {
+      "flexion": 180,
+      "extension": 0,
+      "abduction": 180,
+      "adduction": 0,
+      "rotation": 90
+    },
+    "legs": {
+      "flexion": 120,
+      "extension": 0,
+      "abduction": 45,
+      "adduction": 0
+    },
+    "neck": {
+      "flexion": 45,
+      "extension": 55,
+      "rotation": 80,
+      "lateral_flexion": 40
+    },
+    "head": {
+      "nod": 30,
+      "shake": 45,
+      "tilt": 35,
+      "roll": 20
+    }
+  },
+  "learning_parameters": {
+    "movement_smoothing": 0.8,
+    "safety_margin": 0.1,
+    "energy_conservation": 0.7,
+    "response_speed": 0.9,
+    "adaptation_threshold": 0.05,
+    "performance_window": 20
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/gemini_mcp.log",
+    "max_size": "10MB",
+    "backup_count": 5
+  }
+}
